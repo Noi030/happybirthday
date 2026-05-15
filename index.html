@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <!-- 【關鍵】手機版適應設定，確保縮放比例正確 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>給爸爸的生日祝福</title>
+    <style>
+        /* 網頁基本樣式 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* 防止出現捲軸 */
+            font-family: 'Open Sans', '微軟正黑體', sans-serif;
+            /* 溫馨暖色系漸層背景 */
+            background: linear-gradient(135deg, #f4baba 0%, #c1deed 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* 防止手指點擊時出現藍色選取方塊 */
+            -webkit-user-select: none;
+            user-select: none; 
+            cursor: pointer;
+        }
+
+        /* 賀卡容器 */
+        .card {
+            background-color: rgba(255, 255, 255, 0.95); /* 稍微調深一點點 */
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            /* 【優化】手機版寬度 */
+            width: 88%;
+            border: 2px solid #ffe8e8;
+            position: relative;
+            /* 【關鍵修改】設定層級，確保它在氣球後面 */
+            z-index: 10; 
+        }
+
+        /* 插畫 */
+        .illustration {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background-color: #ffe082;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .illustration {
+    /* ... 保持寬高和邊框圓角不變 ... */
+    overflow: hidden; /* 確保圖片不超出圓形邊框 */
+    background-color: #eee; /* 圖片載入前顯示灰色背景 */
+}
+
+/* 為新的圖片元素添加樣式 */
+.illustration img {
+    width: 100%; /* 圖片寬度填滿圓形容器 */
+    height: 100%; /* 圖片高度填滿圓形容器 */
+    object-fit: cover; /* 圖片保持比例並填滿，會裁剪 */
+    border-radius: 50%; /* 確保圖片本身也是圓形 */
+}
+
+        /* 標題 (縮小一點手機比較好看) */
+        h1 {
+            color: #111871;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        /* 祝福文字 */
+        p.message {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        /* 簽名區 (調整字體大小和間距) */
+        p.signature {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #2e2b45;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* 提示文字 */
+        p.tip {
+            font-size: 0.70em;
+            color: #aaa;
+            margin-top: 5px;
+            margin-bottom: 0;
+        }
+
+        /* 氣球樣式 */
+        .balloon {
+            position: fixed; /* 固定在視窗上 */
+            /* 楕圓形 */
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; 
+            pointer-events: none; /* 確保氣球不會擋住點擊 */
+            /* 內部陰影，立體感 */
+            box-shadow: inset -10px -10px 15px rgba(0,0,0,0.1); 
+            animation: floatUp 3s ease-out forwards;
+            /* 【關鍵修改】設定最高層級，確保它在卡片前面飛過 */
+            z-index: 999; 
+        }
+
+        /* 氣球繫繩 */
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 25px;
+            background-color: rgba(150,150,150,0.7);
+        }
+
+        /* 氣球漂浮動畫 */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.1);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(-10px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                /* 飛到螢幕外，加上左右偏移 */
+                transform: translate(calc(var(--w-offset) * 1px), -110vh) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* RWD 響應式：電腦版 */
+        @media (min-width: 768px) {
+            .card {
+                padding: 50px 40px;
+            }
+            .illustration {
+                width: 200px;
+                height: 200px;
+                margin: 0 auto 30px auto;
+            }
+            .illustration svg {
+                width: 150px;
+                height: 150px;
+            }
+            h1 {
+                font-size: 2.8em;
+            }
+            p.message {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="illustration">
+            <img src="papa.jpg" alt="爸爸的照片">
+        </div>
+
+        <h1>爸爸，祝您生日快樂！</h1>
+        <h2>｡:.ﾟヽ(*´∀`)ﾉﾟ.:｡</h2>
+        
+        <p class="message">
+            親愛的爸爸，<br>
+            謝謝您一直以來對我們的愛和支持。<br>
+            希望您每天都充滿歡笑，健康平安！
+        </p>
+        
+        <p class="signature">
+            <b>雪云</b> 敬上
+        </p>
+
+        <p class="tip">（點擊螢幕有驚喜(,,・ω・,,)）</p>
+    </div>
+
+    <script>
+        const balloonColors = ['#ff8a80', '#ff80ab', '#ea80fc', '#b388ff', '#8c9eff', '#82b1ff', '#a7ffeb', '#ccff90', '#ffe57f'];
+
+        // 【優化】監聽觸控（手機）和點擊（電腦）
+        // 'pointerdown' 能同時處理手機觸控和電腦滑鼠
+        document.body.addEventListener('pointerdown', (event) => {
+            // 如果點擊是在卡片裡面，我們仍讓氣球冒出來，
+            // 且因為氣球 z-index 高，會直接在卡片上飛過。
+            createBalloon(event.clientX, event.clientY);
+        });
+
+        function createBalloon(x, y) {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+
+            // 隨機顏色
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            balloon.style.backgroundColor = color;
+
+            // 隨機大小
+            const size = Math.floor(Math.random() * 50) + 35; // 35px ~ 85px
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.25) + 'px'; 
+
+            // 設定初始位置為你點擊的位置
+            balloon.style.left = (x - size / 2) + 'px';
+            balloon.style.top = (y - (size * 1.25) / 2) + 'px';
+
+            // 隨機左右偏移
+            const wOffset = Math.random() * 150 - 75; // -75 到 75
+            balloon.style.setProperty('--w-offset', wOffset);
+
+            document.body.appendChild(balloon);
+
+            // 動畫結束後清除
+            balloon.addEventListener('animationend', () => {
+                balloon.remove();
+            });
+        }
+    </script>
+
+</body>
+</html>
